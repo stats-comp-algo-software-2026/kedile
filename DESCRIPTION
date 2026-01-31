@@ -1,0 +1,10 @@
+Package: hiperglm
+Title: High Performance Generlized Linear Model
+Version: 0.1.0
+Authors@R: 
+    person("Kedi", "Le", , "kle31@jh.edu", role = c("aut", "cre"))
+Description: High Performance Generlized Linear Model (To be updated).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
