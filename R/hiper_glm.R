@@ -9,7 +9,7 @@ hiper_glm <- function(design, outcome, mle_optimizer) {
   warning("The function is not completed yet.")
 
   optimizer_list <- c("pseudo_inverse", "bfgs")
-  if (!mle_optimizer %in% supported_optimizers) {
+  if (!mle_optimizer %in% optimizer_list) {
     stop(sprintf(
       "Unsupported optimizer '%s'. Must be one of: %s.",
       mle_optimizer, paste(optimizer_list, collapse = ", ")
