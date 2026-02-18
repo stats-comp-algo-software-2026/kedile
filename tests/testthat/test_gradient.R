@@ -1,32 +1,32 @@
 #' test whether mathematical derived gradient matches numerical gradient
 test_that("Mathematical derived gradient matches numerical gradient", {
   # data simulation
-  data <- simulate_data(
-    n_obs = 200, 
-    n_pred = 4, 
-    model = "linear", 
+  simulated_data <- simulate_data(
+    n_obs = 200,
+    n_pred = 4,
+    model = "linear",
     intercept = 3,
     seed = 140778,
     signal_to_noise = 0.1
   )
-  
-  beta_test <- data$coef_true
-  
+
+  beta_test <- simulated_data$coef_true
+
   # mathematical derived gradient
   grad_true <- hiperglm:::.gradient(
-    beta_test, 
-    data$design, 
-    data$outcome
+    beta_test,
+    simulated_data$design,
+    simulated_data$outcome
   )
-  
+
   # numerical gradient
-  grad_numerical <- hiperglm:::.approx_grad(
+  grad_numerical <- approx_grad(
     func = function(beta) {
-      hiperglm:::.log_likelihood(beta, data$design, data$outcome)
+      hiperglm:::.log_likelihood(beta, simulated_data$design, simulated_data$outcome)
     },
     x = beta_test
   )
-  
+
   # compare the gradient using are_all_close
   expect_true(
     are_all_close(
